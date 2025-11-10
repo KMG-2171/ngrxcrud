@@ -1,0 +1,48 @@
+<form [formGroup]="empForm" (ngSubmit)="SaveEmployee()">
+
+
+<mat-card> 
+    <mat-card-header>
+     <h1>{{title}}</h1>
+    </mat-card-header>
+    <mat-card-content>
+        
+            <mat-form-field>
+                <mat-label>ID</mat-label>
+                <input matInput formControlName="id">
+            </mat-form-field>
+            <mat-form-field>
+                <mat-label>Employee Name</mat-label>
+                <input matInput formControlName="name">
+            </mat-form-field>
+            <mat-form-field>
+                <mat-label> Salary</mat-label>
+                <input matInput formControlName="salary">
+            </mat-form-field>
+            <mat-form-field>
+                <mat-label> Date of Joining</mat-label>
+                <input matInput [matDatepicker]="picker" formControlName="doj">
+                <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+
+            </mat-form-field>
+            <mat-form-field>
+                <mat-label> Role</mat-label>
+                <mat-select formControlName="role">
+                    <mat-option value="">Select Role</mat-option>
+                    <mat-option value="Developer">Developer</mat-option>
+                    <mat-option value="Manager">Manager</mat-option>
+                    <mat-option value="HR">HR</mat-option>
+                </mat-select>
+            </mat-form-field>
+
+
+ 
+    </mat-card-content>
+    <mat-card-actions>
+        <button mat-raised-button color="primary" type="submit">Save</button>
+        <button mat-raised-button color="warn" type="button" (click)="closeDialog()">Cancel</button>
+    </mat-card-actions>
+ </mat-card>
+</form>
+ 
